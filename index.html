@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><meta name="description" content="Panel privado de administración de Mirror Beauty - San Lorenzo">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+<title>Mirror Beauty | Administración</title>
+</head>
+<body>
+<div id="lockScreen" class="lock-screen">
+  <div class="lock-card"><img src="icon-192.png" alt="Mirror Beauty" class="lock-logo"><span class="eyebrow">SAN LORENZO · PARAGUAY</span><h1>Mirror Beauty</h1><p>Panel privado de administración</p>
+    <form id="unlockForm"><label for="pinInput">Ingresá tu PIN</label><input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••" required><button class="silver full" type="submit">Desbloquear</button></form>
+    <small id="lockMessage">Acceso exclusivo para administración.</small>
+  </div>
+</div>
+<header class="top"><img src="icon-192.png" class="logo" alt="Logo Mirror Beauty"><div><b>MIRROR BEAUTY</b><small>Administración · San Lorenzo</small></div><button id="lockBtn" class="outline">Bloquear</button></header>
+<nav id="nav" class="nav" aria-label="Módulos administrativos">
+<button data-view="dashboard" class="active">Inicio</button><button data-view="services">Servicios</button><button data-view="portfolio">Trabajos</button><button data-view="booking">Citas</button><button data-view="clients">Clientes</button><button data-view="inventory">Inventario</button><button data-view="finance">Caja y finanzas</button><button data-view="staff">Personal</button><button data-view="promos">Promociones</button><button data-view="settings">Configuración</button>
+</nav>
+<main id="appMain">
+<section id="dashboard" class="view active"><div class="heading"><div><span class="eyebrow">PANEL DE CONTROL</span><h1>Resumen general</h1></div><span id="todayLabel" class="muted"></span></div><div id="dashboardStats" class="stats"></div><div class="panel"><h2>Actividad próxima</h2><div id="upcoming"></div></div></section>
+<section id="services" class="view"><div class="heading"><div><span class="eyebrow">GESTIÓN INTERNA</span><h1>Servicios</h1></div><button class="silver" data-add="service">+ Nuevo servicio</button></div><p class="muted">Administrá los servicios, su categoría, duración y precio. Los servicios pausados no se ofrecen en la gestión activa.</p><div id="serviceList" class="cards"></div></section>
+<section id="portfolio" class="view"><div class="heading"><div><span class="eyebrow">REGISTRO PRIVADO</span><h1>Trabajos realizados</h1></div><button class="silver" data-add="work">+ Registrar trabajo</button></div><p class="muted">Fotografías privadas del trabajo. No se publican ni se comparten externamente desde esta aplicación.</p><div id="workList" class="gallery"></div></section>
+<section id="booking" class="view"><div class="heading"><div><span class="eyebrow">ORGANIZACIÓN</span><h1>Citas</h1></div><button class="silver" data-add="appointment">+ Nueva cita</button></div><div id="appointmentList"></div></section>
+<section id="clients" class="view"><div class="heading"><div><span class="eyebrow">REGISTRO INTERNO</span><h1>Clientes</h1></div><button class="silver" data-add="client">+ Agregar cliente</button></div><div id="clientList"></div></section>
+<section id="inventory" class="view"><div class="heading"><div><span class="eyebrow">CONTROL DE PRODUCTOS</span><h1>Inventario</h1></div><button class="silver" data-add="product">+ Agregar producto</button></div><div id="inventoryList"></div></section>
+<section id="finance" class="view"><div class="heading"><div><span class="eyebrow">CONTROL ECONÓMICO</span><h1>Caja y finanzas</h1></div><button class="silver" data-add="movement">+ Movimiento</button></div><div class="period-tools"><label>Período del informe<select id="reportPeriod"><option value="day">Cierre diario</option><option value="week">Informe semanal</option><option value="month" selected>Informe mensual</option><option value="all">Todos los movimientos</option><option value="custom">Rango personalizado</option></select></label><label id="fromWrap" hidden>Desde<input type="date" id="dateFrom"></label><label id="toWrap" hidden>Hasta<input type="date" id="dateTo"></label><button class="silver" id="applyPeriod">Aplicar período</button></div><div id="financeSummary" class="stats"></div><div class="toolbar no-print"><button class="silver" id="pdfBtn">Imprimir / Guardar PDF</button><button class="outline" id="csvBtn">Exportar CSV</button></div><div id="movementList"></div><p class="hint no-print">El informe se abre mediante la función de impresión del dispositivo. Elegí «Guardar como PDF» para conservarlo.</p></section>
+<section id="staff" class="view"><div class="heading"><div><span class="eyebrow">EQUIPO</span><h1>Personal</h1></div><button class="silver" data-add="staff">+ Agregar profesional</button></div><div id="staffList" class="cards"></div></section>
+<section id="promos" class="view"><div class="heading"><div><span class="eyebrow">ORGANIZACIÓN INTERNA</span><h1>Promociones</h1></div><button class="silver" data-add="promo">+ Crear promoción</button></div><div id="promoList" class="cards"></div></section>
+<section id="settings" class="view"><span class="eyebrow">SEGURIDAD Y DATOS</span><h1>Configuración</h1><div class="panel"><h2>Acceso administrativo</h2><button id="changePin" class="outline">Cambiar PIN</button><h2>Copias de seguridad</h2><button id="backupBtn" class="silver">Exportar respaldo</button><label class="fileLabel">Restaurar respaldo<input type="file" id="restoreFile" accept="application/json"></label><p class="hint">Los datos se almacenan localmente en este dispositivo. Exportá copias de seguridad regularmente. No hay sincronización entre teléfonos.</p></div></section>
+</main>
+<footer>Mirror Beauty · San Lorenzo, Paraguay · Panel administrativo privado</footer>
+<section id="printHeader" class="print-header"><div class="print-brand"><img src="icon-192.png" alt="Mirror Beauty"><div><h1>MIRROR BEAUTY</h1><p>San Lorenzo · Paraguay</p><strong>INFORME DE CAJA Y FINANZAS</strong></div></div><p>Fecha de emisión: <span id="printDate"></span></p><p>Período: <span id="printPeriod"></span></p><hr></section>
+<dialog id="editor"><form id="editorForm"><div class="dialogHead"><h2 id="editorTitle">Nuevo registro</h2><button type="button" id="closeEditor" class="x" aria-label="Cerrar">×</button></div><div id="editorFields"></div><button class="silver full" type="submit">Guardar registro</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
